@@ -273,7 +273,11 @@ export default function AvailabilitySearch() {
                     <div>
                       <h3>{label}</h3>
                       <p className="room-meta">Up to {room.max_total_guests ?? "—"} guests{room.view_type ? ` · ${room.view_type} view` : ""}</p>
-                      {room.minimum_stay_nights !== null && <p className="minimum-stay-inline">Min {room.minimum_stay_nights} nights</p>}
+                      {room.minimum_stay_nights !== null && (
+                        <p className="minimum-stay-inline">
+                          {room.minimum_stay_nights === 5 ? "30 night min" : `Min ${room.minimum_stay_nights} nights`}
+                        </p>
+                      )}
                     </div>
                     <div className="price-block">
                       <strong>{formatTHB(room.total_thb)}</strong>
