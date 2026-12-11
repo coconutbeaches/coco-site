@@ -29,7 +29,7 @@ export default async function StayDetailPage({ params }: { params: Promise<{ slu
     <main>
       <section className="stay-detail-hero">
         {hero ? (
-          <img src={hero.publicUrl} alt={`${room.name} provisional hero image`} />
+          <img src={hero.publicUrl} alt={room.slug === "double-house" ? "Double House sitting area" : `${room.name} provisional hero image`} />
         ) : (
           <div className="media-placeholder detail-placeholder">Finished photography coming soon</div>
         )}
@@ -52,27 +52,35 @@ export default async function StayDetailPage({ params }: { params: Promise<{ slu
             <span><strong>{room.sizeSqm}</strong> m²</span>
           </div>
         </div>
-        <aside className="card notice">
+        {room.limitations.length > 0 && <aside className="card notice">
           <h3>Important before booking</h3>
           <ul className="plain-list">
             {room.limitations.map((item) => <li key={item}>{item}</li>)}
           </ul>
-        </aside>
+        </aside>}
       </section>
 
-      {gallery.length > 0 && (
+      {(gallery.length > 0 || room.videoUrl) && (
         <section className="section">
           <div className="section-heading-row">
             <div>
               <p className="eyebrow">Room gallery</p>
-              <h2>A provisional first look</h2>
+              <h2>{room.videoUrl ? `Inside ${room.name}` : "A provisional first look"}</h2>
             </div>
-            <p>Visual ordering and captions are still being curated.</p>
+            {!room.videoUrl && <p>Visual ordering and captions are still being curated.</p>}
           </div>
-          <div className="photo-grid">
-            {gallery.slice(1).map((asset, index) => (
-              <img key={asset.objectKey} src={asset.publicUrl} alt={`${room.name} gallery image ${index + 2}`} loading="lazy" />
-            ))}
+          <div className={room.videoUrl ? "stay-tour-layout" : undefined}>
+            {room.videoUrl && (
+              <video className="stay-tour-video" aria-label={`${room.name} video tour`} controls playsInline preload="none" poster={hero?.publicUrl}>
+                <source src={room.videoUrl} type="video/mp4" />
+                <a href={room.videoUrl}>Watch the {room.name} video tour</a>
+              </video>
+            )}
+            <div className={room.videoUrl ? "stay-tour-photos" : "photo-grid"}>
+              {gallery.slice(1).map((asset, index) => (
+                <img key={asset.objectKey} src={asset.publicUrl} alt={room.slug === "double-house" ? "Double House kitchenette" : `${room.name} gallery image ${index + 2}`} loading="lazy" />
+              ))}
+            </div>
           </div>
         </section>
       )}

@@ -11,6 +11,7 @@ export type RoomType = {
   summary: string;
   limitations: string[];
   mediaCategory?: MediaCategory;
+  videoUrl?: string;
   opening?: string;
 };
 
@@ -48,7 +49,9 @@ export const roomTypes: RoomType[] = [
     sleeps: 4,
     sizeSqm: 42,
     summary: "A two-bedroom house with two bathrooms, suited to guests who value extra bathroom space.",
-    limitations: ["Photography is still being prepared"],
+    limitations: [],
+    mediaCategory: "double-house",
+    videoUrl: "https://pub-c96e6d24cc1f4aefa6a13bce49b614d9.r2.dev/DoubleHouse.mp4",
   },
   {
     slug: "jungle-house",
