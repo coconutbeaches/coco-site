@@ -69,19 +69,19 @@ export default async function StayDetailPage({ params }: { params: Promise<{ slu
             </div>
             {!room.videoUrl && <p>Visual ordering and captions are still being curated.</p>}
           </div>
-          <div className={room.videoUrl ? "stay-tour-layout" : undefined}>
-            {room.videoUrl && (
-              <video className="stay-tour-video" aria-label={`${room.name} video tour`} controls playsInline preload="none" poster={hero?.publicUrl}>
-                <source src={room.videoUrl} type="video/mp4" />
-                <a href={room.videoUrl}>Watch the {room.name} video tour</a>
-              </video>
-            )}
-            <div className={room.videoUrl ? "stay-tour-photos" : "photo-grid"}>
+          {room.videoUrl && (
+            <video className="stay-tour-video" aria-label={`${room.name} video tour`} controls playsInline preload="none" poster={hero?.publicUrl}>
+              <source src={room.videoUrl} type="video/mp4" />
+              <a href={room.videoUrl}>Watch the {room.name} video tour</a>
+            </video>
+          )}
+          {gallery.length > 1 && (
+            <div className={room.videoUrl && gallery.length === 2 ? "photo-grid stay-tour-single-photo" : "photo-grid"}>
               {gallery.slice(1).map((asset, index) => (
                 <img key={asset.objectKey} src={asset.publicUrl} alt={room.slug === "double-house" ? "Double House kitchenette" : `${room.name} gallery image ${index + 2}`} loading="lazy" />
               ))}
             </div>
-          </div>
+          )}
         </section>
       )}
 
